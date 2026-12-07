@@ -469,6 +469,16 @@
 #footmate-beta :where(h2, h3) { font-size: 1.0625rem; line-height: 1.4; }
 #footmate-beta :where(p, .fm-beta-button) { font-size: .9375rem; line-height: 1.5; }
 #footmate-beta :where(small) { font-size: .8125rem; line-height: 1.45; }
+
+/* Hide the scrollbar on the demo page and its nested scrolling panels. */
+html, #footmate-beta, #footmate-beta * {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar,
+#footmate-beta::-webkit-scrollbar,
+#footmate-beta *::-webkit-scrollbar {
+  width: 0;
+}
 </style>
 </head>
 <body>
