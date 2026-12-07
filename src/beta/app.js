@@ -458,13 +458,19 @@ if(root){
 
 
 
+  function comparisonCell(label,value){
+    // Preserve the same date and time text; place the time on its own line in narrow table cells.
+    const dateTime=label==='일시'?String(value).match(/^(.*)\s+(\d{1,2}:\d{2})$/):null;
+    return dateTime?`<span class="fm-beta-compare-date"><span>${esc(dateTime[1])}</span> <span>${esc(dateTime[2])}</span></span>`:esc(value);
+  }
+
   function renderComparison(){
     const selected=comparisonIds.map(id=>matches.find(m=>m.id===id)).filter(Boolean);
     const fields=[['일시',m=>formatStart(m.startsAt)],['장소',m=>m.place],['실력',m=>betaLevelLabel(m.level)],['경기 방식',m=>m.format+' · '+m.durationMin+'분'],['잔여 자리',m=>m.remaining+'자리'],['선택 포지션',m=>selectedPreferences().position?selectedPreferences().position+' '+Number(m.positionSlots[selectedPreferences().position]||0)+'자리':'포지션 제한 없음'],['참가비',m=>m.price===0?'무료 참가':new Intl.NumberFormat('ko-KR').format(m.price)+'원']];
     return `<div class="fm-beta-shell fm-beta-comparison"><header class="fm-beta-detail-header"><button type="button" class="fm-beta-link" data-action="compare-back" aria-label="추천으로 돌아가기"><i class="fm-icon fm-beta-ui-icon" aria-hidden="true">⬅</i></button><h1 tabindex="-1">경기 비교</h1><span></span></header><div class="fm-beta-compare-content"><table><caption>선택한 두 경기 비교</caption><thead><tr><th scope="col">기준</th>${selected.map(m=>`<th scope="col">${esc(m.title)}${m.isDemo?'<small>데모 경기</small>':''}</th>`).join('')}</tr></thead><tbody>${fields.map(([label,value])=>{
       const values=selected.map(value);
       const differs=values.length===2&&values[0]!==values[1];
-      return `<tr${differs?' class="fm-beta-compare-difference"':''}><th scope="row">${label}</th>${values.map(cell=>`<td>${esc(cell)}</td>`).join('')}</tr>`;
+      return `<tr${differs?' class="fm-beta-compare-difference"':''}><th scope="row">${label}</th>${values.map(cell=>`<td>${comparisonCell(label,cell)}</td>`).join('')}</tr>`;
     }).join('')}<tr><th scope="row">자세히</th>${selected.map(m=>`<td><button class="fm-beta-button" type="button" data-action="compare-detail" data-match-id="${esc(m.id)}" aria-label="${esc(m.title)} 상세 보기">상세 보기</button></td>`).join('')}</tr></tbody></table></div></div>`;
   }
 

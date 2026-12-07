@@ -1,0 +1,11 @@
+# Comparison table spacing QA — 2026-12-07
+
+Scope: /demo and /beta comparison and detail facts only. No backend, eligibility, ranking, auth or join changes.
+
+- 12px vertical and 8px horizontal padding; compact <=360px: 8px/6px.
+- First column 72–80px; equal remaining columns; 44px minimum row target.
+- Header top aligned, body vertically centered. Subtle vertical dividers, 14px text (13px compact), tabular numerals, natural Korean word wrapping.
+- Date and time split into two lines from unchanged formatted value.
+- Detail facts: 44px minimum, 8px vertical padding and 8/12px column gap.
+- Five viewport tests: long Korean titles/venues, cell geometry, 200% comparison text size, accessible buttons and detail facts. Existing regression tests preserved.
+- Browser emulation is not physical-device verification. Merge after mandatory CI and verify production smoke.
