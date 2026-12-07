@@ -1,4 +1,4 @@
-# 풋살 개인 → 경기 매칭 · 2026-11-26
+# 풋살 개인 → 경기 매칭 · 2026-12-07
 
 현재 기본 `/demo`는 로고 오프닝 → 추천 카드·빠른 필터를 함께 표시 → 필요할 때 활동 지역·실력·포지션·시간 변경 → 참가 시 로그인 → `/beta` 홈 → 직접 참가·내 경기 흐름이다. WIPPY에서 참고한 것은 로그인 후 추천을 중심으로 활동·프로필로 이어지는 앱 구조이며 축구나 사람 간 궁합 매칭으로 범위를 넓히지 않는다.
 
@@ -25,9 +25,9 @@
 
 ## 화면·검증 기준
 
-추천 카드에는 선호 포지션 및 전체 잔여석과 적용 조건 요약을 표시합니다. 데스크톱에서도 기존 390px 폰 프레임을 유지하며 추가 후보는 카드 아래에 배치합니다. 기본 프레임에서 후보 사이 여백을 줄였고, 후보 상세에서 돌아오면 동일 경기 버튼에 키보드 초점을 복원합니다. [#967](https://github.com/dohyunkimmm/footmate/pull/967)·[#968](https://github.com/dohyunkimmm/footmate/pull/968)·[#970](https://github.com/dohyunkimmm/footmate/pull/970)·[#971](https://github.com/dohyunkimmm/footmate/pull/971) 및 [FootMate QA #45608267525](https://github.com/dohyunkimmm/footmate/actions/runs/45608267525) 참조.
+추천 카드에는 선호 포지션 및 전체 잔여석, 적용 조건 요약, 추천 후보 수와 확인한 경기 수를 표시합니다. 데스크톱은 최대 375×760px 모바일 프레임을 사용하고 스크롤바 표시만 숨겨 기존 스크롤을 유지합니다. 추천 카드·상세·모집 포지션 및 하단 내비게이션의 간격과 정보 위계를 정리했고, 후보 상세 복귀 초점은 유지합니다. 비교표는 첫 열 80px(360px 이하 72px), 나머지 경기 열 동일 폭, 최소 44px 행 높이 목표 및 날짜/시간 분리 표시를 적용합니다. [#978](https://github.com/dohyunkimmm/footmate/pull/978)·[#979](https://github.com/dohyunkimmm/footmate/pull/979)·[#980](https://github.com/dohyunkimmm/footmate/pull/980)·[#981](https://github.com/dohyunkimmm/footmate/pull/981) 및 [FootMate QA #47832362392](https://github.com/dohyunkimmm/footmate/actions/runs/47832362392) 참조.
 
-현재 공개 `/demo`는 데스크톱에서 폭 390px·최대 높이 844px의 폰 프레임 안에 표시하고 좁은 모바일 화면에서는 화면 너비를 사용한다. 이전 `/prototype` 및 별도 Case Study의 화면 규칙과 구분한다. 텍스트·버튼·입력은 Pretendard, 의미 아이콘은 Tossface를 사용한다.
+현재 공개 `/demo`는 데스크톱에서 최대 폭 375px·최대 높이 760px의 폰 프레임 안에 표시하고 좁은 모바일 화면에서는 화면 너비를 사용한다. 이전 `/prototype` 및 별도 Case Study의 화면 규칙과 구분한다. 텍스트·버튼·입력은 Pretendard, 의미 아이콘은 Tossface를 사용한다.
 
 조건 유지·풋살 후보 제한·인증 후 Beta 진입·세 메뉴 전환·예시 참가/취소의 서버 쓰기 방지·실제 Beta 참가/체크인·반응형·접근성을 검증한다. 구현 QA를 매칭 만족도·전환 성과나 모델 학습으로 표현하지 않는다.
 

@@ -12,3 +12,7 @@
 실행: `npx playwright test --project=chromium tests/e2e/demo-workflow.spec.cjs --grep "design spacing QA"`
 
 실행 결과는 이 변경의 GitHub Actions 기준으로 판정한다. 실제 기기, 실계정, 실제 브라우저 200% 확대 및 시각적 승인 별도. 기존 스크린샷 기준은 갱신하지 않는다.
+
+## 병합 후 확인 · 2026-12-07
+
+[제품 `main` `083282d`](https://github.com/dohyunkimmm/footmate/commit/083282daea04588d102b0777d35942e37fdeb609)의 [FootMate QA #47832362392](https://github.com/dohyunkimmm/footmate/actions/runs/47832362392)에서 Change Impact·Regression 36·Browser E2E + axe·Deploy Cloudflare·Production Smoke가 모두 성공했습니다(Docs-only QA 생략). [#980](https://github.com/dohyunkimmm/footmate/pull/980) 병합 후 기준이며 개별 수동 시각 승인·실기기·실제 브라우저 확대·실계정 검증 또는 독립 Cloudflare 배포 객체 조회는 아닙니다.

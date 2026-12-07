@@ -1,5 +1,13 @@
 # FootMate Release History
 
+## 2026-12-07 — Demo/Beta 프레임·추천·비교표 디자인과 QA
+
+- [#973](https://github.com/dohyunkimmm/footmate/pull/973) (11월 26일): 래핑된 JWT 호출의 읽기 전용 감사 오탐 수정; 실서명 MFA는 별도 미완료.
+- [#978](https://github.com/dohyunkimmm/footmate/pull/978)·[#979](https://github.com/dohyunkimmm/footmate/pull/979): 최대 375×760 데스크톱 모바일 프레임·글씨 조정, 스크롤바 숨김 및 실제 스크롤 유지.
+- [#980](https://github.com/dohyunkimmm/footmate/pull/980): 추천 카드·상세·포지션·3탭 간격, 후보 탐색 수 및 5개 뷰포트 QA. [디자인 간격 기록](DEMO-DESIGN-SPACING-QA-2026-12-07.md).
+- [#981](https://github.com/dohyunkimmm/footmate/pull/981): 비교표 셀·상세 정보 여백, 80px/72px 레이블 열, 긴 한글·200% 비교표 텍스트 크기 검사. [비교표 QA 기록](COMPARISON-TABLE-SPACING-QA-2026-12-07.md).
+- [제품 `main` `083282d`](https://github.com/dohyunkimmm/footmate/commit/083282daea04588d102b0777d35942e37fdeb609) [FootMate QA #47832362392](https://github.com/dohyunkimmm/footmate/actions/runs/47832362392): Change Impact·Regression 36·Browser E2E + axe·Deploy Cloudflare·Production Smoke **SUCCESS**, Docs-only QA **SKIPPED**. 실기기·실제 브라우저 확대·실서명 세션·별도 시각적 승인 검증과 구분합니다. 제품 v6.0.0 유지.
+
 ## 2026-11-25 — 추천 탐색·프레임·접근성 및 의존성
 
 - [#967](https://github.com/dohyunkimmm/footmate/pull/967): 선호 포지션 및 전체 잔여석, 적용 조건 요약, 후보 비교 및 화면 밀도 개선.

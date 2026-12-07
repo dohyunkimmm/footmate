@@ -1,6 +1,15 @@
 # FootMate Documentation
 
-## 현재 기준 · 2026-11-26
+## 현재 기준 · 2026-12-07
+
+- [제품 `main` `083282d`](https://github.com/dohyunkimmm/footmate/commit/083282daea04588d102b0777d35942e37fdeb609) 재귀 트리(`truncated=false`): **파일 283개·디렉터리 37개**, 루트 파일 13개·최상위 폴더 8개, `docs/` 38개. 기존 문서만 수정하므로 인벤토리 수는 유지됩니다.
+- 작업 브랜치 생성 전 원격 브랜치 **135개**(main 포함), 열린 PR **2건**([#976](https://github.com/dohyunkimmm/footmate/pull/976) Wrangler 4.171.0, [#977](https://github.com/dohyunkimmm/footmate/pull/977) OIDC 5.0.1), 열린 이슈 [#611](https://github.com/dohyunkimmm/footmate/issues/611) **1건**. 현재 package.json은 Wrangler ^4.165.0·OIDC 4.0.9·제품 6.0.0입니다. 열린 의존성 PR은 아직 반영되지 않았습니다.
+- [#973](https://github.com/dohyunkimmm/footmate/pull/973) JWT 감사 정규식 오탐 수정, [#978](https://github.com/dohyunkimmm/footmate/pull/978) 데스크톱 375×760 최대 모바일 프레임 및 글씨 크기 조정, [#979](https://github.com/dohyunkimmm/footmate/pull/979) 스크롤 동작 유지·스크롤바 숨김, [#980](https://github.com/dohyunkimmm/footmate/pull/980) 추천·상세 디자인과 간격 QA, [#981](https://github.com/dohyunkimmm/footmate/pull/981) 비교표·상세 정보 간격 개선이 병합됐습니다.
+- 기준 SHA의 [FootMate QA #47832362392](https://github.com/dohyunkimmm/footmate/actions/runs/47832362392): Change Impact·Regression 36·Browser E2E + axe·Deploy Cloudflare·Production Smoke **SUCCESS**, Docs-only QA **SKIPPED**. 이번 문서 PR의 QA, 실기기·실제 브라우저 200% 확대 또는 Cloudflare 배포 객체의 독립 SHA 검증과 구분합니다.
+- 동일 Git blob은 적용 이력 SQL 2쌍뿐입니다. 파일명 기준 임시 파일·빌드 산출물은 발견되지 않았습니다. 보고서 전용 `qa/`·`src/case-study/` 분리 유지, 추가 삭제 확정 **0건**. 브랜치·태그·SQL·스냅샷·이력은 보존하며 새 패치 동등성 감사 및 외부 영구 백업은 미실시입니다.
+- [보고서 `main` `f5b99ca`](https://github.com/dohyunkimmm/footmate-case-study/commit/f5b99cafff2e964c5d6d4d8dd148ce72753be637) 재귀 트리: 파일 117개·디렉터리 15개. 별도 저장소 변경 없음. #611 실서명 JWT·운영자 TOTP MFA는 OPEN 유지하며 운영 DB/Advisor를 새로 조회하지 않았습니다.
+
+## 이전 기준 · 2026-11-26 (당시 스냅샷)
 
 - [제품 `main` `c24ee256`](https://github.com/dohyunkimmm/footmate/commit/c24ee256b0fc9c980795792cab38ce871fe4c840)의 잘리지 않은 재귀 트리: **파일 281개·디렉터리 37개**, 루트 파일 13개·최상위 폴더 8개. `docs/` 36개. 이 문서 변경은 기존 파일만 수정하므로 파일 수는 변하지 않습니다.
 - 작업 브랜치 생성 전 원격 브랜치 **133개**(main 포함), 열린 PR **0건**, 열린 이슈 [#611](https://github.com/dohyunkimmm/footmate/issues/611) **1건**. 11월 20일 패치 감사는 당시 기록으로 유지하며 새로운 전체 패치 동등성 판정이나 외부 영구 백업을 완료했다고 주장하지 않습니다.
@@ -85,6 +94,10 @@
 
 ## 현재 근거·품질 문서
 
+- [DEMO-DESIGN-SPACING-QA-2026-12-07.md](DEMO-DESIGN-SPACING-QA-2026-12-07.md) — 375×760 프레임, 추천·상세 간격 및 5개 뷰포트 QA
+- [COMPARISON-TABLE-SPACING-QA-2026-12-07.md](COMPARISON-TABLE-SPACING-QA-2026-12-07.md) — 비교표 셀·상세 정보 간격, 초기 실패·후속 수정 및 검증 범위
+- [REAL-SIGNED-MFA-QA.md](REAL-SIGNED-MFA-QA.md) — 실서명 인증/MFA 검증 절차와 #611 미완료 경계
+
 - [SERVICE-PLANNING-EVIDENCE.md](SERVICE-PLANNING-EVIDENCE.md) — 역할·우선순위·설계 가정 및 KPI 8개 측정 설계·한계
 - [USER-TEST-EVIDENCE.md](USER-TEST-EVIDENCE.md) — 교육생 6명·가입/탐색 과업 8회의 관찰 범위와 해석 한계
 - [CASE-STUDY-ELEVEN-STAGES.md](CASE-STUDY-ELEVEN-STAGES.md) — 이전 파일명을 유지한 9개 섹션 목차 기록. 현재 보고서 원본과 QA는 [별도 저장소](https://github.com/dohyunkimmm/footmate-case-study) 기준
@@ -101,6 +114,13 @@
 - [CASE-STUDY-5.2-COMPOSITION.md](CASE-STUDY-5.2-COMPOSITION.md) — 과거 13단계 구성 기록
 
 Case Study의 현행 구조와 캡처는 [별도 보고서 저장소](https://github.com/dohyunkimmm/footmate-case-study)의 구현·검증 자료를 우선합니다. 이 저장소의 `CASE-STUDY-ELEVEN-STAGES.md`와 `CASE-STUDY-SCREEN-EVIDENCE.md`는 작성 당시 근거 기록입니다. 이미 적용된 SQL 마이그레이션 및 릴리스 이력은 이름·내용 유사성만으로 삭제하거나 이동하지 않습니다.
+
+## 추가 보존 문서·증빙
+
+- 브랜치 감사: [원격 참조 CSV](BRANCH-REFS-2026-10-28.csv) · [11월 8일 잔여 감사](REMAINING-AUDIT-2026-11-08.md) (당시 기록)
+- 저장소 정리: [11월 3일](REPO-CLEANUP-2026-11-03.md) · [11월 5일](REPO-CLEANUP-2026-11-05.md) · [11월 8일](REPO-CLEANUP-2026-11-08.md) · [11월 11일](REPO-CLEANUP-2026-11-11.md)
+- 보안 감사: [10월 28일 Advisor 검토](SUPABASE-SECURITY-ADVISOR-REVIEW-2026-10-28.md)
+- 과거 디자인 QA: [Case Study 포트폴리오](CASE-STUDY-PORTFOLIO-QA-2026-11-04.md) · [Demo 채용 검토](DEMO-RECRUITER-QA-2026-11-04.md) · [Demo 흐름 개선](DEMO-WORKFLOW-REFINEMENT-2026-11-05.md)
 
 ## Impact-aware QA
 

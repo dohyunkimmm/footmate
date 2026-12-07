@@ -10,7 +10,16 @@
 
 **주요 링크:** [사업성 분석·경영계획](https://footmate-case-study.fmate.workers.dev/) · [발표자료 9장 미리보기](https://footmate-case-study.fmate.workers.dev/src/case-study/materials.html?preview=1) · [5개년 전략 6장 미리보기](https://footmate-case-study.fmate.workers.dev/src/case-study/materials.html?preview=1&deck=strategy) · [사업 전략 6장](https://footmate-case-study.fmate.workers.dev/src/case-study/strategy-brief.html) · [발표자료 PPT 다운로드](https://footmate-case-study.fmate.workers.dev/src/case-study/downloads/footmate_report.pptx) · [FootMate Demo](https://footmate.fmate.workers.dev/demo)
 
-## 현재 기준 · 2026-11-26
+## 현재 기준 · 2026-12-07
+
+- [제품 `main` `083282d`](https://github.com/dohyunkimmm/footmate/commit/083282daea04588d102b0777d35942e37fdeb609) 재귀 트리(`truncated=false`): **파일 283개·디렉터리 37개**, 루트 파일 13개·최상위 폴더 8개, `docs/` 38개. 기존 문서만 수정하므로 인벤토리 수는 유지됩니다.
+- 작업 브랜치 생성 전 원격 브랜치 **135개**(main 포함), 열린 PR **2건**([#976](https://github.com/dohyunkimmm/footmate/pull/976) Wrangler 4.171.0, [#977](https://github.com/dohyunkimmm/footmate/pull/977) OIDC 5.0.1), 열린 이슈 [#611](https://github.com/dohyunkimmm/footmate/issues/611) **1건**. 현재 package.json은 Wrangler ^4.165.0·OIDC 4.0.9·제품 6.0.0입니다. 열린 의존성 PR은 아직 반영되지 않았습니다.
+- [#973](https://github.com/dohyunkimmm/footmate/pull/973) JWT 감사 정규식 오탐 수정, [#978](https://github.com/dohyunkimmm/footmate/pull/978) 데스크톱 375×760 최대 모바일 프레임 및 글씨 크기 조정, [#979](https://github.com/dohyunkimmm/footmate/pull/979) 스크롤 동작 유지·스크롤바 숨김, [#980](https://github.com/dohyunkimmm/footmate/pull/980) 추천·상세 디자인과 간격 QA, [#981](https://github.com/dohyunkimmm/footmate/pull/981) 비교표·상세 정보 간격 개선이 병합됐습니다.
+- 기준 SHA의 [FootMate QA #47832362392](https://github.com/dohyunkimmm/footmate/actions/runs/47832362392): Change Impact·Regression 36·Browser E2E + axe·Deploy Cloudflare·Production Smoke **SUCCESS**, Docs-only QA **SKIPPED**. 이번 문서 PR의 QA, 실기기·실제 브라우저 200% 확대 또는 Cloudflare 배포 객체의 독립 SHA 검증과 구분합니다.
+- 동일 Git blob은 적용 이력 SQL 2쌍뿐입니다. 파일명 기준 임시 파일·빌드 산출물은 발견되지 않았습니다. 보고서 전용 `qa/`·`src/case-study/` 분리 유지, 추가 삭제 확정 **0건**. 브랜치·태그·SQL·스냅샷·이력은 보존하며 새 패치 동등성 감사 및 외부 영구 백업은 미실시입니다.
+- [보고서 `main` `f5b99ca`](https://github.com/dohyunkimmm/footmate-case-study/commit/f5b99cafff2e964c5d6d4d8dd148ce72753be637) 재귀 트리: 파일 117개·디렉터리 15개. 별도 저장소 변경 없음. #611 실서명 JWT·운영자 TOTP MFA는 OPEN 유지하며 운영 DB/Advisor를 새로 조회하지 않았습니다.
+
+## 이전 기준 · 2026-11-26 (당시 스냅샷)
 
 - [제품 `main` `c24ee256`](https://github.com/dohyunkimmm/footmate/commit/c24ee256b0fc9c980795792cab38ce871fe4c840)의 잘리지 않은 재귀 트리: **파일 281개·디렉터리 37개**, 루트 파일 13개·최상위 폴더 8개. `docs/` 36개. 이 문서 변경은 기존 파일만 수정하므로 파일 수는 변하지 않습니다.
 - 작업 브랜치 생성 전 원격 브랜치 **133개**(main 포함), 열린 PR **0건**, 열린 이슈 [#611](https://github.com/dohyunkimmm/footmate/issues/611) **1건**. 11월 20일 패치 감사는 당시 기록으로 유지하며 새로운 전체 패치 동등성 판정이나 외부 영구 백업을 완료했다고 주장하지 않습니다.
@@ -61,7 +70,7 @@
 
 재방문 시 브라우저의 추천 순서와 기존 Beta 계정·서버 기록을 복구합니다. **실제 로그인 계정의 추천 조건은 Supabase에 사용자별로 동기화**하며 연결 실패 시 이 기기의 저장값을 사용합니다. 데모·게스트의 조건 및 예시 참가 기록은 브라우저에만 남습니다. 체험 선택·중복 시작 메뉴는 공개 앱에 두지 않습니다.
 
-추천 카드에는 선호 포지션 및 전체 잔여석과 적용 조건 요약을 표시합니다. 데스크톱에서도 기존 390px 폰 프레임을 유지하며 추가 후보는 카드 아래에 배치합니다. 기본 프레임에서 후보 사이 여백을 줄였고, 후보 상세에서 돌아오면 동일 경기 버튼에 키보드 초점을 복원합니다. [#967](https://github.com/dohyunkimmm/footmate/pull/967)·[#968](https://github.com/dohyunkimmm/footmate/pull/968)·[#970](https://github.com/dohyunkimmm/footmate/pull/970)·[#971](https://github.com/dohyunkimmm/footmate/pull/971) 및 [FootMate QA #45608267525](https://github.com/dohyunkimmm/footmate/actions/runs/45608267525) 참조.
+추천 카드에는 선호 포지션 및 전체 잔여석, 적용 조건 요약, 추천 후보 수와 확인한 경기 수를 표시합니다. 데스크톱은 최대 375×760px 모바일 프레임을 사용하고 스크롤바 표시만 숨겨 기존 스크롤을 유지합니다. 추천 카드·상세·모집 포지션 및 하단 내비게이션의 간격과 정보 위계를 정리했고, 후보 상세 복귀 초점은 유지합니다. 비교표는 첫 열 80px(360px 이하 72px), 나머지 경기 열 동일 폭, 최소 44px 행 높이 목표 및 날짜/시간 분리 표시를 적용합니다. [#978](https://github.com/dohyunkimmm/footmate/pull/978)·[#979](https://github.com/dohyunkimmm/footmate/pull/979)·[#980](https://github.com/dohyunkimmm/footmate/pull/980)·[#981](https://github.com/dohyunkimmm/footmate/pull/981) 및 [FootMate QA #47832362392](https://github.com/dohyunkimmm/footmate/actions/runs/47832362392) 참조.
 
 ## AI 설계 원칙
 
@@ -93,20 +102,20 @@ Google/Kakao OAuth는 기존 `/beta` 인증 복귀 경로를 사용합니다. �
 
 ## 저장소 파일·폴더 안내
 
-**점검 기준(2026-11-26):** [제품 `main` `c24ee256`](https://github.com/dohyunkimmm/footmate/commit/c24ee256b0fc9c980795792cab38ce871fe4c840) 재귀 트리(`truncated=false`)의 **파일 281개·디렉터리 37개**, 루트 파일 13개·최상위 폴더 8개입니다. 이전 수치는 [당시 기록](docs/REPO-AUDIT-TIMELINE.md)으로 보존합니다.
+**점검 기준(2026-12-07):** [제품 `main` `083282d`](https://github.com/dohyunkimmm/footmate/commit/083282daea04588d102b0777d35942e37fdeb609) 재귀 트리(`truncated=false`)의 **파일 283개·디렉터리 37개**, 루트 파일 13개·최상위 폴더 8개입니다. 이전 수치는 [당시 기록](docs/REPO-AUDIT-TIMELINE.md)으로 보존합니다.
 
 | 최상위 경로 | 현재 파일 수 | 역할 |
 | --- | ---: | --- |
 | `.github/` | 5 | CI·설정 |
 | `api/` | 2 | AI/API |
-| `docs/` | 36 | 현행 문서 목록·운영 근거·보존 이력 |
+| `docs/` | 38 | 현행 문서 목록·운영 근거·보존 이력 |
 | `scripts/` | 11 | 빌드·검사 도구 |
 | `src/` | 87 | 앱·Beta·플랫폼 코드 |
 | `supabase/` | 36 | 함수·마이그레이션 |
 | `tests/` | 89 | 계약·E2E·회귀 검사 |
 | `worker/` | 2 | Worker 라우팅 |
 | 루트 파일 | 13 | 진입점·설정·자산 |
-| **합계** | **281** | **디렉터리 37개** |
+| **합계** | **283** | **디렉터리 37개** |
 
 **클렌징 결과:** 보고서 전용 `qa/`·`src/case-study/` 원본은 [footmate-case-study](https://github.com/dohyunkimmm/footmate-case-study)로 이관된 상태입니다. 실제 `main`에서 중복 Git blob은 적용 이력이 있는 SQL 마이그레이션 **2쌍**뿐이며, 루트 HTML·테스트 스냅샷·배포/QA 자산도 사용 또는 보존 근거가 있습니다. **추가 삭제 확정 0건**(브랜치/SQL/이력 미삭제)입니다.
 

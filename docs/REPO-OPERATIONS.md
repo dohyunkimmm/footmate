@@ -1,3 +1,16 @@
+## 2026-12-07 · main 목록·폴더 클렌징·문서 동기화
+
+- [제품 `main` `083282d`](https://github.com/dohyunkimmm/footmate/commit/083282daea04588d102b0777d35942e37fdeb609) 재귀 트리(`truncated=false`): **파일 283개·디렉터리 37개**, 루트 파일 13개·최상위 폴더 8개, `docs/` 38개. 기존 문서만 수정하므로 인벤토리 수는 유지됩니다.
+- 작업 브랜치 생성 전 원격 브랜치 **135개**(main 포함), 열린 PR **2건**([#976](https://github.com/dohyunkimmm/footmate/pull/976) Wrangler 4.171.0, [#977](https://github.com/dohyunkimmm/footmate/pull/977) OIDC 5.0.1), 열린 이슈 [#611](https://github.com/dohyunkimmm/footmate/issues/611) **1건**. 현재 package.json은 Wrangler ^4.165.0·OIDC 4.0.9·제품 6.0.0입니다. 열린 의존성 PR은 아직 반영되지 않았습니다.
+- [#973](https://github.com/dohyunkimmm/footmate/pull/973) JWT 감사 정규식 오탐 수정, [#978](https://github.com/dohyunkimmm/footmate/pull/978) 데스크톱 375×760 최대 모바일 프레임 및 글씨 크기 조정, [#979](https://github.com/dohyunkimmm/footmate/pull/979) 스크롤 동작 유지·스크롤바 숨김, [#980](https://github.com/dohyunkimmm/footmate/pull/980) 추천·상세 디자인과 간격 QA, [#981](https://github.com/dohyunkimmm/footmate/pull/981) 비교표·상세 정보 간격 개선이 병합됐습니다.
+- 기준 SHA의 [FootMate QA #47832362392](https://github.com/dohyunkimmm/footmate/actions/runs/47832362392): Change Impact·Regression 36·Browser E2E + axe·Deploy Cloudflare·Production Smoke **SUCCESS**, Docs-only QA **SKIPPED**. 이번 문서 PR의 QA, 실기기·실제 브라우저 200% 확대 또는 Cloudflare 배포 객체의 독립 SHA 검증과 구분합니다.
+- 동일 Git blob은 적용 이력 SQL 2쌍뿐입니다. 파일명 기준 임시 파일·빌드 산출물은 발견되지 않았습니다. 보고서 전용 `qa/`·`src/case-study/` 분리 유지, 추가 삭제 확정 **0건**. 브랜치·태그·SQL·스냅샷·이력은 보존하며 새 패치 동등성 감사 및 외부 영구 백업은 미실시입니다.
+- [보고서 `main` `f5b99ca`](https://github.com/dohyunkimmm/footmate-case-study/commit/f5b99cafff2e964c5d6d4d8dd148ce72753be637) 재귀 트리: 파일 117개·디렉터리 15개. 별도 저장소 변경 없음. #611 실서명 JWT·운영자 TOTP MFA는 OPEN 유지하며 운영 DB/Advisor를 새로 조회하지 않았습니다.
+
+경로별 파일 수: .github/ 5, api/ 2, docs/ 38, scripts/ 11, src/ 87, supabase/ 36, tests/ 89, worker/ 2, 루트 13. 기존 [문서 인덱스](README.md)에서 최신 QA 및 보존 증빙 링크를 보완합니다. 이름·SHA 점검은 모든 파일의 런타임 사용 여부를 입증하지 않습니다.
+
+---
+
 ## 2026-11-26 · 병합 후 QA와 운영 DB 읽기 전용 재점검
 
 - [PR #972](https://github.com/dohyunkimmm/footmate/pull/972) `main` [`ee0d24d`](https://github.com/dohyunkimmm/footmate/commit/ee0d24d22121e755481fa8e876e642c7b3c28ad5) 병합 후 [Docs-only QA #45770212986](https://github.com/dohyunkimmm/footmate/actions/runs/45770212986)와 [전체 브랜치 감사 #45770213031](https://github.com/dohyunkimmm/footmate/actions/runs/45770213031) **SUCCESS**. 제품 배포·스모크는 문서 변경으로 생략. 파일 281개·디렉터리 37개 유지.
