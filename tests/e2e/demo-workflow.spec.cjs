@@ -468,6 +468,14 @@ for(const size of [{width:320,height:568},{width:375,height:760},{width:390,heig
   const [infoBox,actionBox]=await Promise.all([info.boundingBox(),action.boundingBox()]);
   expect(actionBox.y).toBeGreaterThanOrEqual(infoBox.y+infoBox.height-1);
   await expect(page.getByRole('button',{name:'참가하기',exact:true})).toBeInViewport();
+  const cover=page.locator('.fm-beta-detail .fm-beta-match-cover');
+  await expect(cover.locator(':scope > span')).toHaveCount(2);
+  const coverGeometry=await cover.evaluate(el=>{
+   const p=el.getBoundingClientRect(),[a,b]=[...el.querySelectorAll(':scope > span')].map(n=>n.getBoundingClientRect());
+   return {inside:[a,b].every(n=>n.left>=p.left-1&&n.right<=p.right+1&&n.top>=p.top-1&&n.bottom<=p.bottom+1),
+    separate:a.right<=b.left-1||b.right<=a.left-1||a.bottom<=b.top-1||b.bottom<=a.top-1};
+  });
+  expect(coverGeometry).toEqual({inside:true,separate:true});
   await page.screenshot({path:test.info().outputPath('spacing-detail.png')});
   await page.getByRole('button',{name:'모집 포지션',exact:true}).click();
   const pitch=page.locator('.fm-beta-detail .fm-beta-slots');
@@ -483,6 +491,8 @@ for(const size of [{width:320,height:568},{width:375,height:760},{width:390,heig
   });
   expect(pitchGeometry).toEqual({inside:true,disjoint:true});
   await page.screenshot({path:test.info().outputPath('spacing-positions.png')});
+  await pitch.locator('[data-position="GK"]').scrollIntoViewIfNeeded();
+  await expect(pitch.locator('[data-position="GK"]')).toBeInViewport({ratio:1});
   await page.getByRole('button',{name:'추천으로 돌아가기',exact:true}).click();await expect(detail).toBeFocused();
   await page.getByRole('button',{name:'다른 경기',exact:true}).click();
   await expect(page.locator('.fm-beta-discovery-progress')).toContainText(/확인한 경기 2\/\d+/);

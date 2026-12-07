@@ -358,6 +358,8 @@ if(root){
     const visual=matchVisual(match);
     const reasons=(recommendationReasons[match.id]||[]).filter(reason=>reason!=='무료 참가');
     const discoveryContext=reasons.length?reasons.slice(0,2).join(' · '):'';
+    const positionReason=preferredPosition?`${preferredPosition} ${Number(match.positionSlots[preferredPosition]||0)}자리`:'';
+    const cardContext=reasons.filter(reason=>reason!==positionReason&&reason!==ownSlotLabel(match,preferredPosition)).slice(0,2).join(' · ');
     const availability=match.status==='full'||match.remaining<=0?'마감':`${match.remaining}자리 남음`;
     const positionAvailability=ownSlotLabel(match,preferredPosition);
     const place=`<div class="fm-beta-match-place"><i class="fm-icon fm-beta-ui-icon" aria-hidden="true">📍</i>${esc(match.place)}${match.area&&!match.place.includes(match.area)?` · ${esc(match.area)}`:''}</div>`;
@@ -370,7 +372,7 @@ if(root){
       ${detail?`${place}${discoveryContext?`<p class="fm-beta-match-reason">${esc(discoveryContext)}</p>`:''}`:
       `<div class="fm-beta-card-venue">${place}<span>${esc(betaLevelLabel(match.level))}</span></div>
       <div class="fm-beta-meta">${autoLaunch?'':`<span>${esc(formatStart(match.startsAt))}</span>`}${positionAvailability?`<span class="fm-beta-own-slot" role="group" aria-label="내 포지션">${esc(positionAvailability)}</span><span>전체 ${esc(availability)}</span>`:`<span class="fm-beta-badge">${esc(availability)}</span>`}</div>`}
-      ${!detail&&autoLaunch&&discoveryContext?`<p class="fm-beta-card-reason">${esc(discoveryContext)}</p>`:''}
+      ${!detail&&autoLaunch&&cardContext?`<p class="fm-beta-card-reason">${esc(cardContext)}</p>`:''}
       ${detail?`<details class="fm-beta-demo-slots" open><summary>모집 포지션</summary><div class="fm-beta-slots">${BETA_MATCH_POSITIONS.map(item=>`<div class="fm-beta-slot" data-position="${item}" data-preferred="${item===preferredPosition}" data-available="${Number(match.positionSlots[item]||0)>0}"><b>${({MF:"미드필더",FW:"공격수",DF:"수비수",GK:"골키퍼"})[item]} <small>${item}</small>${item===preferredPosition?' · 내 포지션':''}</b><span><strong>${Number(match.positionSlots[item]||0)}</strong>자리${Number(match.positionSlots[item]||0)===0?' · 마감':''}</span></div>`).join('')}</div>
       </details>${attendanceLinks(match,Boolean(joined))}`:''}
       ${detail?`<dl class="fm-beta-detail-facts"><div><dt>경기 일시</dt><dd>${esc(formatStart(match.startsAt))}</dd></div><div><dt>경기 방식</dt><dd>${esc(match.format||'경기')} · ${match.durationMin}분 · ${esc(match.surface||'구장')}</dd></div><div><dt>권장 실력</dt><dd>${esc(betaLevelLabel(match.level))}</dd></div></dl>${reactionPanel(match)}`:''}
