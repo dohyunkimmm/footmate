@@ -470,6 +470,88 @@
 #footmate-beta :where(p, .fm-beta-button) { font-size: .9375rem; line-height: 1.5; }
 #footmate-beta :where(small) { font-size: .8125rem; line-height: 1.45; }
 
+/* Current Demo/Beta spacing and surface tokens. Preserve the 375px frame. */
+.footmate-app #footmate-beta {
+  --fm-space-1: 4px;
+  --fm-space-2: 8px;
+  --fm-space-3: 12px;
+  --fm-space-4: 16px;
+  --fm-card-radius: 16px;
+  --fm-control-radius: 12px;
+  --fm-control-height: 44px;
+  --fm-brand-ink: #183d2b;
+  --fm-brand-action: #205838;
+  --fm-surface: #fff;
+  --fm-soft-surface: #edf5ed;
+  --fm-border: #dce6de;
+}
+.footmate-app [data-combined-discovery] .fm-beta-discovery-progress {
+  display: flex; flex-wrap: wrap; justify-content: space-between;
+  gap: var(--fm-space-1) var(--fm-space-2);
+  margin: var(--fm-space-1) 0 0;
+  color: #435448; font-size: .8125rem; line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.footmate-app [data-combined-discovery] .fm-beta-match-list > .fm-beta-match {
+  padding: var(--fm-space-4); border-radius: var(--fm-card-radius);
+  background: var(--fm-surface); border-color: var(--fm-border);
+  box-shadow: 0 2px 8px #1535260b;
+}
+.footmate-app [data-combined-discovery] .fm-beta-recommendation-body { gap: var(--fm-space-2); }
+.footmate-app [data-combined-discovery] .fm-beta-recommendation-body > :is(.fm-beta-meta,.fm-beta-card-venue,.fm-beta-match-top,.fm-beta-card-reason) { margin-block: 0; }
+.footmate-app [data-combined-discovery] .fm-beta-match-top h3 {
+  font-size: 1.125rem; line-height: 1.4; margin: 0; color: var(--fm-brand-ink);
+}
+.footmate-app [data-combined-discovery] .fm-beta-recommendation-body > .fm-beta-meta:first-child > span {
+  font-size: 1.0625rem; font-variant-numeric: tabular-nums;
+}
+.footmate-app [data-combined-discovery] .fm-beta-card-reason {
+  color: #435448; font-size: .8125rem; line-height: 1.5; overflow-wrap: anywhere;
+}
+.footmate-app [data-combined-discovery] .fm-beta-catalog .fm-beta-meta > .fm-beta-own-slot {
+  background: var(--fm-soft-surface); color: var(--fm-brand-ink); border-radius: var(--fm-control-radius);
+}
+.footmate-app [data-combined-discovery] .fm-beta-match-actions {
+  gap: var(--fm-space-2); margin-top: var(--fm-space-2); padding-top: var(--fm-space-2);
+}
+.footmate-app [data-combined-discovery] .fm-beta-match-actions [data-action="match-detail"] {
+  min-height: var(--fm-control-height); border-radius: var(--fm-control-radius); background: var(--fm-brand-action);
+}
+.footmate-app [data-combined-discovery] .fm-beta-more > summary {
+  min-height: var(--fm-control-height); display: flex; align-items: center; gap: var(--fm-space-1);
+}
+.footmate-app [data-combined-discovery] .fm-beta-more > summary::before { content: "＋"; font-size: 1rem; }
+.footmate-app [data-combined-discovery] .fm-beta-more[open] > summary::before { content: "−"; }
+.footmate-app [data-combined-discovery] .fm-beta-discovery > .fm-beta-link { min-height: var(--fm-control-height); }
+.footmate-app [data-combined-discovery] .fm-beta-discovery > button {
+  min-width: 0; min-height: var(--fm-control-height); border-radius: var(--fm-control-radius);
+}
+.footmate-app .fm-beta-detail .fm-beta-account-tabs .fm-beta-button { min-height: var(--fm-control-height); }
+.footmate-app .fm-beta-detail .fm-beta-detail-facts {
+  gap: var(--fm-space-3); margin-top: var(--fm-space-4); padding-top: var(--fm-space-4);
+}
+.footmate-app .fm-beta-detail[data-detail-tab="slots"] .fm-beta-slots {
+  gap: var(--fm-space-2); padding: var(--fm-space-3); border-radius: var(--fm-control-radius);
+  background: radial-gradient(circle at center, transparent 26px,#ffffff99 27px,transparent 29px),
+    linear-gradient(to bottom,transparent 49.5%,#ffffff99 50%,transparent 50.5%),
+    repeating-linear-gradient(to bottom,#286044 0,#286044 38px,#2c694a 38px,#2c694a 76px);
+}
+.footmate-app .fm-beta-detail[data-detail-tab="slots"] .fm-beta-slot {
+  min-height: 44px; padding: var(--fm-space-2); text-align: center; overflow-wrap: anywhere;
+}
+.footmate-app .fm-beta-detail[data-detail-tab="slots"] .fm-beta-slot[data-preferred="true"] {
+  background: #e3f2c7; outline: 2px solid #a6d66e; outline-offset: 1px;
+}
+.footmate-app .fm-beta-detail[data-detail-tab="slots"] .fm-beta-slot[data-available="false"] {
+  background: #e8ece9; color: #435448;
+}
+.footmate-app .fm-beta-detail .fm-beta-match-actions { gap: var(--fm-space-2); border-radius: var(--fm-card-radius); }
+.footmate-app .fm-beta-app-nav button { min-height: 48px; gap: var(--fm-space-1); border-radius: var(--fm-control-radius); }
+@media (max-width: 360px), (max-height: 700px) {
+  .footmate-app [data-combined-discovery] .fm-beta-match-list > .fm-beta-match { padding: var(--fm-space-3); }
+  .footmate-app [data-combined-discovery] .fm-beta-recommendation-body { gap: var(--fm-space-1); }
+}
+
 /* Hide the scrollbar on the demo page and its nested scrolling panels. */
 html, #footmate-beta, #footmate-beta * {
   scrollbar-width: none;
@@ -488,7 +570,7 @@ html::-webkit-scrollbar,
 <script>(()=>{const u=new URL(location.href);if(u.searchParams.get("entry")==="footmate"){u.searchParams.delete("entry");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}})();</script>
 <script src="/src/beta/recovery-bootstrap.js?v=1"></script>
 <script src="/src/beta/social-auth-bootstrap.js?v=1"></script>
-<script type="module" src="/src/beta/app.js?v=552"></script>
+<script type="module" src="/src/beta/app.js?v=553"></script>
 <script type="module">
 const root=document.getElementById('footmate-beta');
 const launch=async()=>{
