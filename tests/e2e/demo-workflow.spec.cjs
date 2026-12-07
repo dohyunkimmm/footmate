@@ -451,13 +451,15 @@ for(const size of [{width:320,height:568},{width:375,height:760},{width:390,heig
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   if(size.width>430)expect(Math.round((await root.boundingBox()).width)).toBe(375);
   const detail=card.getByRole('button',{name:'경기 자세히',exact:true});
-  expect((await detail.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await expect(detail).toHaveCSS('min-height','44px');
+  // Fractional transform during intro animation can report 43.99997 CSS pixels.
+  expect(Math.round((await detail.boundingBox()).height)).toBeGreaterThanOrEqual(44);
   await detail.scrollIntoViewIfNeeded();await expect(detail).toBeInViewport();
   await page.screenshot({path:test.info().outputPath('spacing-home.png')});
   await page.getByRole('button',{name:'조건 변경',exact:true}).click();
   const sheet=page.getByRole('dialog');
   const apply=sheet.getByRole('button',{name:'추천 경기 보기'});
-  await expect(apply).toBeInViewport();expect((await apply.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await expect(apply).toBeInViewport();expect(Math.round((await apply.boundingBox()).height)).toBeGreaterThanOrEqual(44);
   await page.screenshot({path:test.info().outputPath('spacing-filter.png')});
   await page.keyboard.press('Escape');await expect(sheet).toHaveCount(0);
   await detail.click();
@@ -471,7 +473,9 @@ for(const size of [{width:320,height:568},{width:375,height:760},{width:390,heig
   const pitch=page.locator('.fm-beta-detail .fm-beta-slots');
   await expect(pitch).toBeVisible();await expect(pitch).toHaveCSS('gap','8px');
   await expect(pitch.locator('[data-position="MF"]')).toContainText('내 포지션');
-  await expect(pitch.locator('[data-position="GK"]')).toContainText('마감');
+  // Guest demo catalog has one available GK slot; closed slots are tested separately with explicit live fixtures.
+  await expect(pitch.locator('[data-position="GK"]')).toHaveAttribute('data-available','true');
+  await expect(pitch.locator('[data-position="GK"]')).toContainText('1자리');
   const pitchGeometry=await pitch.evaluate(el=>{
    const p=el.getBoundingClientRect(),boxes=[...el.querySelectorAll('.fm-beta-slot')].map(n=>n.getBoundingClientRect());
    return {inside:boxes.every(b=>b.left>=p.left-1&&b.right<=p.right+1&&b.top>=p.top-1&&b.bottom<=p.bottom+1),
@@ -484,3 +488,22 @@ for(const size of [{width:320,height:568},{width:375,height:760},{width:390,heig
   await expect(page.locator('.fm-beta-discovery-progress')).toContainText(/확인한 경기 2\/\d+/);
  });
 }
+
+
+test('design spacing QA explicit closed and available position states',async({page})=>{
+ await page.setViewportSize({width:375,height:760});await setup(page);await page.goto('/beta');
+ const card=page.locator('.fm-beta-match-list > article');
+ await expect(card).toContainText('워크플로 경기');
+ await card.getByRole('button',{name:'상세 보기',exact:true}).click();
+ await page.getByRole('button',{name:'모집 포지션',exact:true}).click();
+ const pitch=page.locator('.fm-beta-detail .fm-beta-slots');
+ const available=pitch.locator('[data-position="MF"]'),closed=pitch.locator('[data-position="GK"]');
+ await expect(available).toHaveAttribute('data-available','true');
+ await expect(available).toContainText('2자리');
+ await expect(available).toContainText('내 포지션');
+ await expect(closed).toHaveAttribute('data-available','false');
+ await expect(closed).toContainText('0자리 · 마감');
+ await expect(closed).toHaveCSS('background-color','rgb(232, 236, 233)');
+ await expect(page.getByRole('button',{name:'참가하기',exact:true})).toBeInViewport();
+ await page.screenshot({path:test.info().outputPath('spacing-closed-position.png')});
+});
