@@ -490,7 +490,7 @@ html:has([data-beta-app="true"]),body:has([data-beta-app="true"]){height:100%;ov
 .fm-beta-comparison table{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff;font-size:.875rem;line-height:1.5;letter-spacing:normal;font-variant-numeric:tabular-nums}
 .fm-beta-comparison caption{text-align:left;padding:8px 0 12px;font-size:.8125rem;color:var(--fm-muted)}
 .fm-beta-comparison th,.fm-beta-comparison td{height:44px;padding:12px 8px;vertical-align:middle;border-bottom:1px solid var(--fm-line);text-align:left;overflow-wrap:anywhere;word-break:keep-all}
-.fm-beta-comparison tr>:first-child{width:clamp(72px,24%,80px);color:var(--fm-muted);font-weight:650}
+.fm-beta-comparison tr>:first-child{width:80px;color:var(--fm-muted);font-weight:650}
 .fm-beta-comparison tr>:not(:first-child){border-inline-start:1px solid var(--fm-line)}
 .fm-beta-comparison thead th{background:#eef4ed;color:var(--fm-text);vertical-align:top;font-weight:750}
 .fm-beta-comparison small{display:block;margin-top:4px;font-size:.75rem;line-height:1.5;font-weight:500;color:var(--fm-muted)}

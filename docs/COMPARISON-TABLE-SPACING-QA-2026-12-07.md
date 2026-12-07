@@ -9,3 +9,6 @@ Scope: /demo and /beta comparison and detail facts only. No backend, eligibility
 - Detail facts: 44px minimum, 8px vertical padding and 8/12px column gap.
 - Five viewport tests: long Korean titles/venues, cell geometry, 200% comparison text size, accessible buttons and detail facts. Existing regression tests preserved.
 - Browser emulation is not physical-device verification. Merge after mandatory CI and verify production smoke.
+
+## First CI follow-up
+Chromium measured the first column at 117–135.33px at four non-compact widths because fixed table layout did not honor the mixed percentage clamp as intended. Use explicit 80px (72px compact) with the same geometry assertions; do not relax the tests. Run 47827942591: 26 passed, 4 failed in demo workflow; the 320px comparison test passed.
