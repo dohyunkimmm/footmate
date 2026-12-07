@@ -3,12 +3,18 @@ const AxeBuilder=require('@axe-core/playwright').default;
 const uid='22222222-2222-4222-8222-222222222222';
 const origin='https://workflow.example.supabase.co';
 const first='11111111-1111-4111-8111-111111111111';
-async function setup(page,{slowAI=false,needsPosition=false}={}){
+async function setup(page,{slowAI=false,needsPosition=false,longComparison=false}={}){
  let joined=false,attempts=0;
  await page.addInitScript(()=>{sessionStorage.setItem('footmate:beta:entered:v1','1');localStorage.setItem('footmate:beta:preferences:v1',JSON.stringify({sport:'futsal',region:'',level:'',position:'MF',afterTime:''}))});
  if(needsPosition)await page.addInitScript(()=>{const p=JSON.parse(localStorage.getItem('footmate:beta:preferences:v1'));p.position='';localStorage.setItem('footmate:beta:preferences:v1',JSON.stringify(p))});
  let profile={id:uid,display_name:'테스터',position:needsPosition?null:'MF',region:'수원 · 영통',level:'중급'};
  const rows=[0,1,2,3].map((n)=>({id:n===0?first:`11111111-1111-4111-8111-${String(n+1).padStart(12,'0')}`,title:`워크플로 경기 ${n+1}`,venue_name:`풋살장 ${n+1}`,area_label:'영통',region:'수원 · 영통',level:n%2?'입문':'중급',positions:['MF','DF'],starts_at:`2099-09-${25+n}T20:00:00+09:00`,price_krw:0,capacity_total:12,joined_count:8,remaining_spots:4,format_label:'6 vs 6',surface:'인조잔디',duration_minutes:80,status:'open',match_slots:[{position:'MF',remaining_spots:2},{position:'DF',remaining_spots:2}]}));
+ if(longComparison){
+  rows[0].title='수원 영통역 실내 풋살장 주말 저녁 초중급 경기';
+  rows[1].title='수원 광교 신도시 야외 풋살장 평일 저녁 경기';
+  rows[0].venue_name='수원시 영통구 매탄동 실내 풋살센터 제일 경기장';
+  rows[1].venue_name='광교신도시호수공원인근다목적풋살경기장';
+ }
  await page.route('**/api/beta-config',r=>r.fulfill({json:{connected:true,url:origin,publishableKey:'public-key'}}));
  await page.route('**/api/ai-match-assistant',async r=>{if(slowAI)await new Promise(resolve=>setTimeout(resolve,1500));return r.fulfill({json:{rankedMatchIds:rows.map(m=>m.id)}})});
  await page.route(origin+'/**',async r=>{
@@ -517,3 +523,66 @@ test('design spacing QA explicit closed and available position states',async({pa
  await expect(page.getByRole('button',{name:'참가하기',exact:true})).toBeInViewport();
  await page.screenshot({path:test.info().outputPath('spacing-closed-position.png')});
 });
+
+for(const size of [{width:320,height:568},{width:375,height:760},{width:390,height:844},{width:430,height:932},{width:1440,height:900}]){
+ test('comparison table spacing QA '+size.width+'x'+size.height,async({page})=>{
+  await page.setViewportSize(size);await setup(page,{longComparison:true});await page.goto('/beta');
+  await page.getByRole('button',{name:'비교에 담기'}).click();
+  await page.getByRole('button',{name:'다음',exact:true}).click();
+  await page.getByRole('button',{name:'비교에 담기'}).click();
+  await page.getByRole('button',{name:'두 경기 비교'}).click();
+  const table=page.getByRole('table');
+  await expect(table).toBeVisible();
+  const firstCell=table.locator('tbody tr').first().locator('th');
+  await expect(firstCell).toHaveCSS('padding-top',size.width<=360?'8px':'12px');
+  await expect(firstCell).toHaveCSS('padding-left',size.width<=360?'6px':'8px');
+  await expect(firstCell).toHaveCSS('vertical-align','middle');
+  await expect(table.locator('tbody tr').first().locator('td').first()).toHaveCSS('border-left-width','1px');
+  await expect(table.locator('.fm-beta-compare-date')).toHaveCount(2);
+  const geometry=()=>table.evaluate(el=>{
+   const box=el.getBoundingClientRect(),rows=[...el.rows];
+   const columns=[...rows[0].cells].map(c=>c.getBoundingClientRect());
+   const cells=rows.flatMap(r=>[...r.cells]);
+   const fits=c=>{
+    const rect=c.getBoundingClientRect();
+    const range=document.createRange();range.selectNodeContents(c);
+    return [...range.getClientRects()].every(b=>b.left>=rect.left-1&&b.right<=rect.right+1&&b.top>=rect.top-1&&b.bottom<=rect.bottom+1);
+   };
+   return {inside:columns.every(c=>c.left>=box.left-1&&c.right<=box.right+1),
+    labelWidth:columns[0].width,balanced:Math.abs(columns[1].width-columns[2].width)<=1,
+    aligned:rows.every(row=>[...row.cells].every((c,i)=>Math.abs(c.getBoundingClientRect().left-columns[i].left)<=1)),
+    cellFits:cells.every(c=>c.scrollWidth<=c.clientWidth+1&&fits(c)),
+    rowsTall:rows.every(r=>r.getBoundingClientRect().height>=43),
+    overflow:el.scrollWidth-el.clientWidth};
+  });
+  let metrics=await geometry();
+  expect(metrics.labelWidth).toBeGreaterThanOrEqual(71);
+  expect(metrics.labelWidth).toBeLessThanOrEqual(81);
+  expect(metrics).toMatchObject({inside:true,balanced:true,aligned:true,cellFits:true,rowsTall:true});
+  expect(metrics.overflow).toBeLessThanOrEqual(1);
+  const detail=table.getByRole('button',{name:/상세 보기/}).first();
+  await expect(detail).toHaveCSS('min-height','44px');
+  await page.screenshot({path:test.info().outputPath('table-normal.png')});
+  await table.evaluate(el=>{el.style.fontSize=parseFloat(getComputedStyle(el).fontSize)*2+'px'});
+  metrics=await geometry();
+  expect(metrics).toMatchObject({inside:true,balanced:true,aligned:true,cellFits:true,rowsTall:true});
+  expect(metrics.overflow).toBeLessThanOrEqual(1);
+  await detail.scrollIntoViewIfNeeded();await expect(detail).toBeInViewport();
+  await page.screenshot({path:test.info().outputPath('table-text-200-percent.png')});
+  await table.evaluate(el=>el.style.removeProperty('font-size'));
+  await detail.click();
+  const facts=page.locator('.fm-beta-detail-facts');
+  await expect(facts).toBeVisible();
+  const factMetrics=await facts.evaluate(el=>{
+   const rows=[...el.children];
+   return {inside:rows.every(row=>{
+    const r=row.getBoundingClientRect(),[a,b]=[...row.children].map(n=>n.getBoundingClientRect());
+    return a.right<=b.left+1&&a.left>=r.left-1&&b.right<=r.right+1&&r.height>=43&&row.scrollWidth<=row.clientWidth+1;
+   }),gap:getComputedStyle(rows[0]).columnGap};
+  });
+  expect(factMetrics).toEqual({inside:true,gap:size.width<=360?'8px':'12px'});
+  await facts.locator('dd').last().scrollIntoViewIfNeeded();
+  await expect(facts.locator('dd').last()).toBeInViewport();
+  await page.screenshot({path:test.info().outputPath('table-detail-facts.png')});
+ });
+}

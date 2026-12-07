@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/src/beta/growth.css?v=1">
 <link rel="stylesheet" href="/src/beta/auth.css?v=513">
 <link rel="stylesheet" href="/src/beta/enhancements.css?v=512">
-<link rel="stylesheet" href="/src/beta/release.css?v=16">
+<link rel="stylesheet" href="/src/beta/release.css?v=18">
 <link rel="stylesheet" href="/src/shared/typography.css?v=1">
 <style>
 .footmate-app #footmate-beta {
@@ -413,10 +413,7 @@
 .footmate-app :is(.fm-beta-more,.fm-beta-hidden-controls) summary { cursor: pointer; padding-block: 6px; font-weight: 600; }
 .footmate-app .fm-beta-hidden-controls { margin-block: 8px; }
 .footmate-app .fm-beta-hidden-controls li { margin-block: 6px; overflow-wrap: anywhere; }
-@media (max-width: 430px) {
-  .footmate-app .fm-beta-comparison tr > :first-child { width: 4rem; }
-  .footmate-app .fm-beta-comparison :is(td,th) { padding: 8px 6px; }
-}
+/* Comparison geometry is owned by release.css at all frame widths. */
 
 .fm-beta-alternatives, .fm-beta-condition-summary { display: none; }
 .footmate-app [data-combined-discovery] .fm-beta-condition-summary {
@@ -528,7 +525,7 @@
 }
 .footmate-app .fm-beta-detail .fm-beta-account-tabs .fm-beta-button { min-height: var(--fm-control-height); }
 .footmate-app .fm-beta-detail .fm-beta-detail-facts {
-  gap: var(--fm-space-3); margin-top: var(--fm-space-4); padding-top: var(--fm-space-4);
+  gap: 0; margin-top: var(--fm-space-4); padding-top: var(--fm-space-1);
 }
 .footmate-app .fm-beta-detail[data-detail-tab="slots"] .fm-beta-slots {
   gap: var(--fm-space-2); padding: var(--fm-space-3); border-radius: var(--fm-control-radius);
@@ -587,7 +584,7 @@ html::-webkit-scrollbar,
 <script>(()=>{const u=new URL(location.href);if(u.searchParams.get("entry")==="footmate"){u.searchParams.delete("entry");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}})();</script>
 <script src="/src/beta/recovery-bootstrap.js?v=1"></script>
 <script src="/src/beta/social-auth-bootstrap.js?v=1"></script>
-<script type="module" src="/src/beta/app.js?v=554"></script>
+<script type="module" src="/src/beta/app.js?v=555"></script>
 <script type="module">
 const root=document.getElementById('footmate-beta');
 const launch=async()=>{
