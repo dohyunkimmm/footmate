@@ -32,13 +32,13 @@
     display: grid;
     align-content: center;
     padding-block: 16px;
-    --demo-frame-height: min(844px, calc(100dvh - 32px));
+    --demo-frame-height: min(760px, calc(100dvh - 32px));
     --demo-frame-gap: calc((100dvh - var(--demo-frame-height)) / 2);
-    --demo-frame-side: calc((100vw - 390px) / 2);
+    --demo-frame-side: calc((100vw - 375px) / 2);
   }
 
   .footmate-app #footmate-beta {
-    width: 390px;
+    width: 375px;
     height: var(--demo-frame-height);
     min-height: 0;
     overflow: auto;
@@ -53,7 +53,7 @@
 
   .footmate-app .fm-beta-app-nav {
     bottom: var(--demo-frame-gap);
-    width: 390px;
+    width: 375px;
     border-radius: 0 0 28px 28px;
   }
 
@@ -63,13 +63,13 @@
   }
 
   .footmate-app .fm-beta-condition-sheet::backdrop {
-    clip-path: inset(max(16px, calc((100dvh - 844px) / 2)) calc((100vw - 390px) / 2) round 28px);
+    clip-path: inset(max(16px, calc((100dvh - 760px) / 2)) calc((100vw - 375px) / 2) round 28px);
   }
 
   .footmate-app .fm-beta-condition-sheet,
   .footmate-app .fm-beta-quick-filters .fm-beta-quick-panel {
     inset: auto 0 var(--demo-frame-gap);
-    width: 390px;
+    width: 375px;
     max-height: calc(var(--demo-frame-height) - 16px);
     margin: 0 auto;
     border-radius: 24px 24px 28px 28px;
@@ -380,7 +380,7 @@
   border-radius: 14px;
 }
  .footmate-app [data-combined-discovery] .fm-beta-recommendation-body > .fm-beta-meta:first-child > span {
-  font-size: clamp(1.25rem, 5vw, 1.65rem);
+  font-size: 1rem;
   font-weight: 750;
   color: #183d2b;
 }
@@ -464,6 +464,11 @@
 .footmate-app .fm-beta-detail[data-detail-tab="slots"] .fm-beta-slot[data-preferred="true"] {
   background: #d5ebdb; outline: 2px solid #326047;
 }
+/* Keep the type scale consistent inside the phone frame at every viewport width. */
+#footmate-beta :where(h1) { font-size: 1.375rem; line-height: 1.35; }
+#footmate-beta :where(h2, h3) { font-size: 1.0625rem; line-height: 1.4; }
+#footmate-beta :where(p, .fm-beta-button) { font-size: .9375rem; line-height: 1.5; }
+#footmate-beta :where(small) { font-size: .8125rem; line-height: 1.45; }
 </style>
 </head>
 <body>
